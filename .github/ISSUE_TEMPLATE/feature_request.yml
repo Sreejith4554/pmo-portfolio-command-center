@@ -1,0 +1,18 @@
+name: PMO workflow proposal
+description: Propose an improvement to portfolio management or reporting.
+title: "[Proposal] "
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: User and workflow
+      description: Explain who needs this and how the work is done today.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Proposed result and acceptance criteria
+      description: Include a small synthetic example if the change affects calculations or exports.
+    validations:
+      required: true

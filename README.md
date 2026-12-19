@@ -88,6 +88,15 @@ Selected-project delivery, schedule, financial, milestone, RAID and historical e
 
 ## Start in one command
 
+The local dashboard supports both the original synthetic demo and separate user-data workspaces. Clone the existing repository and enter it:
+
+```bash
+git clone https://github.com/Sreejith4554/pmo-portfolio-command-center.git
+cd pmo-portfolio-command-center
+```
+
+For CSV and Excel intake, scenario persistence, analytics exports and role-specific examples, see the [local workspace guide](docs/workspaces.md).
+
 With Python 3.12+ installed, run from the repository folder:
 
 ```powershell
@@ -869,3 +878,8 @@ Third-party tools retain their respective licenses.
 ---
 
 **PMO Portfolio Command Center · Independent portfolio project · Entirely synthetic data**
+
+
+## Community and release status
+
+Start with the [contribution guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md). Track proposed product work in the [public roadmap](ROADMAP.md) and changes in the [changelog](CHANGELOG.md). The [release candidate notes](docs/release-1.1.0-rc.1.md) record verification and remaining release checks. Use the [security policy](SECURITY.md) for private vulnerability reports. The [repository audit](docs/repository-audit.md) records baseline findings and [third-party licensing](docs/third-party.md) covers optional tools.

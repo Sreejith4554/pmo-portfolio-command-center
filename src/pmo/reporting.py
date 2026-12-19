@@ -1,15 +1,17 @@
 """Reproducible management reports and typed star-schema CSV exports."""
+import csv
 import json
 from pathlib import Path
 from .engine import summarize, history
 from .generate import write_csv
 
 
-def weekly_report(current,previous=None,department='',rag='',scenario=False):
+def weekly_report(current,previous=None,department='',rag='',scenario=False, *, synthetic=True):
     view=summarize(current,department,rag);k=view['kpis'];active=[p for p in view['projects'] if p['lifecycle']=='Active']
     prior={p['project_id']:p for p in previous['projects']} if previous else {}
     def line(text):return '- '+text+'\n'
-    text=f"# Weekly PMO report — {current['reporting_date']}\n\nINDEPENDENT PORTFOLIO PROJECT · Entirely synthetic data and financial values.\n\n"
+    text=f"# Weekly PMO report — {current['reporting_date']}\n\n"
+    text += ("INDEPENDENT PORTFOLIO PROJECT · Entirely synthetic data and financial values." if synthetic else "Imported portfolio data · Financial values in EUR.") + "\n\n"
     text+=f"Mode: {'SAVED SCENARIO' if scenario else 'BASELINE'}. Department filter: {department or 'All'}; RAG filter: {rag or 'All'}. Financial and exception totals cover Active projects only.\n\n## Portfolio summary\n\n"
     text+=line(f"{k['total_projects']} projects in scope: {k['active_projects']} Active, {k['completed_projects']} Completed, {k['on_hold_projects']} On Hold.")
     text+=line(f"Active health: {k['green']} Green / {k['amber']} Amber / {k['red']} Red.")
@@ -44,7 +46,7 @@ def weekly_report(current,previous=None,department='',rag='',scenario=False):
     return text+'\nActions above are rule-derived recommendations, not recorded sponsor approvals.\n'
 
 
-def exports(data,rules,folder,scenario=False):
+def exports(data,rules,folder,scenario=False, *, synthetic=True):
     folder=Path(folder);folder.mkdir(parents=True,exist_ok=True)
     results=history(data,rules);people={p['person_id']:p['person_name'] for p in data['people']};deps={d['department_id']:d['department_name'] for d in data['departments']}
     tables={
@@ -58,9 +60,28 @@ def exports(data,rules,folder,scenario=False):
             fields=['project_id','reporting_date','lifecycle','phase','forecast_finish','actual_finish','last_reporting_date','approved_budget','planned_cost','forecast_cost','actual_cost','budget_remaining','actual_vs_planned','actual_vs_planned_pct','forecast_variance','forecast_variance_pct','schedule_variance_days','percentage_complete','overall_rag','open_risks','critical_risks','risk_exposure','open_issues','critical_issues','overdue_actions','overdue_tasks','overdue_milestones','critical_milestones_overdue','milestones_due','dependency_exposure']
             row={k:p[k] for k in fields};row.update({k+'_rag':v for k,v in p['health_dimensions'].items()});tables['FactProject'].append(row)
         for fact,source in [('FactMilestone','milestones'),('FactRisk','risks'),('FactIssue','issues'),('FactAction','actions'),('FactDependency','dependencies'),('FactAllocation','allocations'),('FactResource','resource_capacity'),('FactTask','tasks')]:tables[fact].extend(result[source])
-    for name,rows in tables.items():write_csv(folder/(name+'.csv'),rows)
+    schemas = None
+    for name, rows in tables.items():
+        path = folder / (name + '.csv')
+        if synthetic and rows:
+            write_csv(path, rows)
+            continue
+        if schemas is None:
+            schemas = json.loads((Path(__file__).resolve().parents[2] / 'powerbi/table-schemas.json').read_text(encoding='utf-8'))
+        columns = [column['name'] for column in schemas[name]['columns']]
+        with path.open('w', encoding='utf-8', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=columns)
+            writer.writeheader()
+            for row in rows:
+                # Quoting alone does not stop spreadsheet formula evaluation.
+                writer.writerow({
+                    key: "'" + value if isinstance(value, str) and value.lstrip().startswith(
+                        ('=', '+', '-', '@', '＝', '＋', '－', '＠')
+                    ) else value
+                    for key, value in row.items()
+                })
     summary=[summarize(r)['kpis'] for r in results]
     write_csv(folder/'PortfolioKPI.csv',summary)
-    (folder/'weekly-report.md').write_text(weekly_report(results[-1],results[-2] if len(results)>1 else None,scenario=scenario),encoding='utf-8')
-    (folder/'export-info.json').write_text(json.dumps({'synthetic':True,'scenario':scenario,'reporting_periods':len(results),'tables':{k:len(v) for k,v in tables.items()}},indent=2)+'\n')
+    (folder/'weekly-report.md').write_text(weekly_report(results[-1],results[-2] if len(results)>1 else None,scenario=scenario,synthetic=synthetic),encoding='utf-8')
+    (folder/'export-info.json').write_text(json.dumps({'synthetic':synthetic,'scenario':scenario,'reporting_periods':len(results),'tables':{k:len(v) for k,v in tables.items()}},indent=2)+'\n')
     return tables,results

@@ -5,7 +5,7 @@ import sqlite3
 from contextlib import contextmanager
 from datetime import datetime,timezone
 from pathlib import Path
-from .model import load,validate,validate_rules
+from .model import load,validate,validate_rules,valid_date
 
 EDITABLE={
  'budgets':('project_id',{'forecast_cost'}),
@@ -14,13 +14,23 @@ EDITABLE={
  'risks':('risk_id',{'probability','impact','status','mitigation_status'}),
  'issues':('issue_id',{'status','resolution_date'}),
  'actions':('action_id',{'status'}),
+ 'dependencies':('dependency_id',{'lag_days'}),
+ 'assumptions':('assumption_id',{'review_date'}),
  'allocations':('allocation_id',{'allocated_hours'})}
 
 class Store:
-    def __init__(self,root,state=None):
-        self.root=Path(root);self.baseline=load(root)
+    def __init__(self,root,state=None,*,workspace=None):
+        self.root = Path(root)
+        self.workspace = Path(workspace) if workspace is not None else None
+        self.synthetic = self.workspace is None
+        if self.synthetic:
+            self.baseline = load(root)
+        else:
+            self.baseline = json.loads((self.workspace / 'portfolio.json').read_text(encoding='utf-8'))
+            validate(self.baseline)
         self.base_rules=validate_rules(json.loads((self.root/'config/health_rules.json').read_text()))
-        directory=Path(state) if state else self.root/'state';directory.mkdir(parents=True,exist_ok=True)
+        directory = self.workspace if self.workspace is not None else Path(state) if state else self.root / 'state'
+        directory.mkdir(parents=True, exist_ok=True)
         self.db=directory/'scenarios.sqlite'
         with self.connection() as c:
             c.executescript('CREATE TABLE IF NOT EXISTS edits(table_name TEXT,row_id TEXT,day TEXT,payload TEXT,PRIMARY KEY(table_name,row_id,day)); CREATE TABLE IF NOT EXISTS config(id INTEGER PRIMARY KEY,payload TEXT); CREATE TABLE IF NOT EXISTS meta(id INTEGER PRIMARY KEY,revision INTEGER); INSERT OR IGNORE INTO meta VALUES(1,0); CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY,at TEXT,operation TEXT,payload TEXT);')
@@ -53,12 +63,21 @@ class Store:
                 rules=validate_rules(body['rules']);c.execute('INSERT OR REPLACE INTO config VALUES(1,?)',(json.dumps(rules),))
             elif body.get('operation')=='edit':
                 table=body['table'];key,allowed=EDITABLE.get(table,(None,set()))
+                if table == 'budgets' and not self.synthetic:
+                    allowed = allowed | {'approved_budget', 'planned_cost'}
                 updates=body['updates']
                 if not key or not isinstance(updates,dict) or not updates or not set(updates)<=allowed:raise ValueError('Unsupported edit')
                 row=next((r for r in data[table] if r[key]==body['row_id'] and r['reporting_date']==body['reporting_date']),None)
                 if row is None:raise ValueError('Record not found')
                 if table=='milestones' and row['actual_date']:raise ValueError('Completed milestone forecasts are locked in this scenario editor')
+                if table == 'assumptions':
+                    valid_date(updates['review_date'])
+                if not self.synthetic and table in {'budgets', 'allocations'}:
+                    if any(type(value) is not int or not 0 <= value < 10**12 for value in updates.values()):
+                        raise ValueError('Enter a non-negative whole number (up to 12 digits)')
                 before=copy.deepcopy(row);row.update(updates);validate(data)
+                if table == 'dependencies' and (type(row['lag_days']) is not int or row['lag_days'] > 3650):
+                    raise ValueError('Dependency lag must be a whole number between 0 and 3650 days')
                 old=c.execute('SELECT payload FROM edits WHERE table_name=? AND row_id=? AND day=?',(table,body['row_id'],body['reporting_date'])).fetchone()
                 payload=json.loads(old[0]) if old else {};payload.update(updates)
                 c.execute('INSERT OR REPLACE INTO edits VALUES(?,?,?,?)',(table,body['row_id'],body['reporting_date'],json.dumps(payload)))
