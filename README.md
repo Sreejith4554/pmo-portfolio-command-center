@@ -2,17 +2,19 @@
 
 **Portfolio governance · Project controls · RAID · Financials · Dependencies · Resource visibility**
 
-A portfolio-level PMO command center that turns project, milestone, RAID, financial, resource and dependency data into **management-ready portfolio visibility**.
+A free, MIT-licensed, local-first PMO workspace for project managers, PMO teams, and independent practitioners who need to consolidate portfolio evidence and prepare governance reviews. Import structured CSV or Excel data into an isolated workspace to track project health, milestones, RAID, finances, dependencies, and resource capacity; save scenario changes and export weekly reports or analytical data for Power BI.
 
-Built around a synthetic portfolio of **18 projects across 7 departments and 12 weekly reporting periods**, with configurable health rules, scenario analysis, cross-project dependency exposure, reproducible weekly reporting and a completed Power BI Desktop implementation.
+**Current release:** [v1.1.0-rc.1](https://github.com/Sreejith4554/pmo-portfolio-command-center/releases/tag/v1.1.0-rc.1) (pre-release for local evaluation).
 
-> **Independent portfolio project:** All data is synthetic. This project does not represent an implementation for a real employer, client or customer.
+[Install and run](#start-in-one-command) · [Import your own portfolio](docs/workspaces.md) · [Roadmap](ROADMAP.md) · [Report feedback](https://github.com/Sreejith4554/pmo-portfolio-command-center/issues) · [Contribute](CONTRIBUTING.md)
+
+Try the included demonstration before importing your own data: **18 simulated projects across 7 departments and 12 weekly reporting periods**, with transparent health rules and reproducible reporting. The bundled records and screenshots are synthetic and do not represent a customer implementation. The application is currently local and single-user, not a production multi-user platform.
 
 ![PMO Portfolio Command Center](screenshots/executive-portfolio.png)
 
 ---
 
-## Skills demonstrated
+## Governance capabilities and technology
 
 **PMO & Delivery:** Portfolio governance · Project health · RAID management · Milestone tracking · Dependency management · Resource visibility · Financial monitoring · Executive reporting
 
@@ -149,7 +151,7 @@ The system provides **structured evidence for governance, exception analysis and
 - Reconcile cumulative actual spend with underlying transactions.
 - Compare forecast spend with approved project budgets.
 - Identify shared-resource overload across departments and projects.
-- Save reversible synthetic scenario changes with revision checks and an audit trail.
+- Save reversible scenario changes with revision checks and an audit trail.
 - Modify health thresholds and observe recalculated portfolio results.
 - Review historical project-health evolution across reporting periods.
 - Export analytical datasets.
@@ -792,7 +794,7 @@ See [Security notes](docs/security.md).
 
 # Data disclosure
 
-**All portfolio data in this repository is synthetic.**
+**All bundled example portfolio data and baseline figures in this repository are synthetic.**
 
 This includes:
 
@@ -815,7 +817,7 @@ This includes:
 
 The scenarios were deliberately created to demonstrate PMO governance, project-control and portfolio-analysis behaviours.
 
-Nothing in the portfolio should be interpreted as a result delivered for an employer, client or customer.
+The bundled demonstration is not a result delivered for an employer, client or customer. User-created local workspaces can contain imported data; keep those workspaces, database files and backups private and out of Git or public issues.
 
 ---
 
@@ -877,7 +879,7 @@ Third-party tools retain their respective licenses.
 
 ---
 
-**PMO Portfolio Command Center · Independent portfolio project · Entirely synthetic data**
+**PMO Portfolio Command Center · MIT-licensed local-first workspace · Synthetic demo and user-supplied portfolios**
 
 
 ## Community and release status
