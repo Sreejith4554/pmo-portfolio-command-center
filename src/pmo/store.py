@@ -14,13 +14,23 @@ EDITABLE={
  'risks':('risk_id',{'probability','impact','status','mitigation_status'}),
  'issues':('issue_id',{'status','resolution_date'}),
  'actions':('action_id',{'status'}),
+ 'dependencies':('dependency_id',{'lag_days'}),
+ 'assumptions':('assumption_id',{'review_date'}),
  'allocations':('allocation_id',{'allocated_hours'})}
 
 class Store:
-    def __init__(self,root,state=None):
-        self.root=Path(root);self.baseline=load(root)
+    def __init__(self,root,state=None,*,workspace=None):
+        self.root = Path(root)
+        self.workspace = Path(workspace) if workspace is not None else None
+        self.synthetic = self.workspace is None
+        if self.synthetic:
+            self.baseline = load(root)
+        else:
+            self.baseline = json.loads((self.workspace / 'portfolio.json').read_text(encoding='utf-8'))
+            validate(self.baseline)
         self.base_rules=validate_rules(json.loads((self.root/'config/health_rules.json').read_text()))
-        directory=Path(state) if state else self.root/'state';directory.mkdir(parents=True,exist_ok=True)
+        directory = self.workspace if self.workspace is not None else Path(state) if state else self.root / 'state'
+        directory.mkdir(parents=True, exist_ok=True)
         self.db=directory/'scenarios.sqlite'
         with self.connection() as c:
             c.executescript('CREATE TABLE IF NOT EXISTS edits(table_name TEXT,row_id TEXT,day TEXT,payload TEXT,PRIMARY KEY(table_name,row_id,day)); CREATE TABLE IF NOT EXISTS config(id INTEGER PRIMARY KEY,payload TEXT); CREATE TABLE IF NOT EXISTS meta(id INTEGER PRIMARY KEY,revision INTEGER); INSERT OR IGNORE INTO meta VALUES(1,0); CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY,at TEXT,operation TEXT,payload TEXT);')
@@ -59,6 +69,8 @@ class Store:
                 if row is None:raise ValueError('Record not found')
                 if table=='milestones' and row['actual_date']:raise ValueError('Completed milestone forecasts are locked in this scenario editor')
                 before=copy.deepcopy(row);row.update(updates);validate(data)
+                if table == 'dependencies' and (type(row['lag_days']) is not int or row['lag_days'] > 3650):
+                    raise ValueError('Dependency lag must be a whole number between 0 and 3650 days')
                 old=c.execute('SELECT payload FROM edits WHERE table_name=? AND row_id=? AND day=?',(table,body['row_id'],body['reporting_date'])).fetchone()
                 payload=json.loads(old[0]) if old else {};payload.update(updates)
                 c.execute('INSERT OR REPLACE INTO edits VALUES(?,?,?,?)',(table,body['row_id'],body['reporting_date'],json.dumps(payload)))

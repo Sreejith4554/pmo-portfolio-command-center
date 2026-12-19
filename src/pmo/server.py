@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import secrets
+from tempfile import TemporaryDirectory
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse,parse_qs
@@ -23,7 +24,11 @@ def handler(store):
             self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff')
             self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'")
             self.end_headers();self.wfile.write(data)
-        def host_ok(self):return urlparse('http://'+self.headers.get('Host','')).hostname in ('localhost','127.0.0.1','::1')
+        def host_ok(self):
+            try:
+                return urlparse('http://'+self.headers.get('Host','')).hostname in ('localhost','127.0.0.1','::1')
+            except ValueError:
+                return False
         def do_GET(self):
             if not self.host_ok():return self.send(403,{'error':'Local host only'})
             path=urlparse(self.path);q=parse_qs(path.query)
@@ -33,13 +38,13 @@ def handler(store):
                     ctype={'/':'text/html; charset=utf-8','/app.js':'text/javascript; charset=utf-8','/style.css':'text/css; charset=utf-8'}[path.path]
                     return self.send(200,(store.root/'dashboard'/name).read_bytes(),ctype)
                 data,rules,revision,scenario=store.read();day=q.get('period',[data['periods'][-1]['reporting_date']])[0]
-                if path.path=='/api/meta':return self.send(200,{'periods':data['periods'],'departments':data['departments'],'rules':rules,'revision':revision,'scenario':scenario,'token':token})
+                if path.path=='/api/meta':return self.send(200,{'periods':data['periods'],'departments':data['departments'],'rules':rules,'revision':revision,'scenario':scenario,'token':token,'synthetic':store.synthetic})
                 if path.path=='/api/audit':return self.send(200,store.audit())
                 if path.path not in ('/api/portfolio','/api/report'):return self.send(404,{'error':'Not found'})
                 result=calculate(data,day,rules);department=q.get('department',[''])[0];rag=q.get('rag',[''])[0]
                 if path.path=='/api/report':
                     dates=[p['reporting_date'] for p in data['periods']];i=dates.index(day);previous=calculate(data,dates[i-1],rules) if i else None
-                    return self.send(200,weekly_report(result,previous,department,rag,scenario),'text/markdown; charset=utf-8')
+                    return self.send(200,weekly_report(result,previous,department,rag,scenario,synthetic=store.synthetic),'text/markdown; charset=utf-8')
                 all_results=[calculate(data,p['reporting_date'],rules) for p in data['periods'] if p['reporting_date']<=day]
                 trends=[summarize(r,department,rag)['kpis'] for r in all_results]
                 out=summarize(result,department,rag)
@@ -58,10 +63,21 @@ def handler(store):
                 length=int(self.headers.get('Content-Length','0'))
                 if not 0<=length<=65536:raise ValueError('Request too large')
                 body=json.loads(self.rfile.read(length) or b'{}')
+                if not isinstance(body, dict):raise ValueError('Expected a JSON object')
                 if self.path=='/api/change':result=store.change(body)
                 elif self.path=='/api/export':
-                    data,rules,revision,scenario=store.read();tables,_=exports(data,rules,store.root/'output',scenario)
-                    result={'tables':len(tables),'rows':sum(len(r) for r in tables.values()),'folder':'output','revision':revision}
+                    data,rules,revision,scenario=store.read()
+                    if store.synthetic:
+                        folder = store.root / 'output'
+                        tables,_ = exports(data, rules, folder, scenario)
+                    else:
+                        parent = store.workspace / 'output'
+                        parent.mkdir(exist_ok=True)
+                        with TemporaryDirectory(dir=parent, prefix='.export-') as staged:
+                            tables,_ = exports(data, rules, staged, scenario, synthetic=False)
+                            folder = parent / (f'revision-{revision}-' + Path(staged).name.removeprefix('.export-'))
+                            Path(staged).rename(folder)
+                    result={'tables':len(tables),'rows':sum(len(r) for r in tables.values()),'folder':'output' if store.synthetic else str(folder),'revision':revision}
                 else:return self.send(404,{'error':'Not found'})
                 self.send(200,result)
             except (ValueError,KeyError,TypeError) as e:self.send(422,{'error':str(e)})
@@ -71,10 +87,10 @@ def handler(store):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--port',type=int,default=8765);parser.add_argument('--bind',default='127.0.0.1');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--port',type=int,default=8765);parser.add_argument('--bind',default='127.0.0.1');parser.add_argument('--workspace',type=Path);args=parser.parse_args()
     root=Path(__file__).resolve().parents[2];logging.basicConfig(level=logging.INFO,format='%(levelname)s %(message)s')
-    store=Store(root,os.getenv('PMO_STATE_DIR'));server=ThreadingHTTPServer((args.bind,args.port),handler(store))
-    print(f'PMO Command Center: http://localhost:{args.port} — synthetic portfolio',flush=True)
+    store=Store(root,os.getenv('PMO_STATE_DIR'),workspace=args.workspace);server=ThreadingHTTPServer((args.bind,args.port),handler(store))
+    print(f'PMO Command Center: http://localhost:{args.port} — '+('synthetic portfolio' if store.synthetic else 'imported portfolio'),flush=True)
     try:server.serve_forever()
     except KeyboardInterrupt:pass
     finally:server.server_close()

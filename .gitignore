@@ -13,3 +13,4 @@ docker-output/
 # Private interview preparation
 docs/portfolio-package.md
 docs/demo-guide.md
+/workspaces/
