@@ -1,6 +1,10 @@
 # Changelog
 
-## 1.1.0-rc.1 (proposed)
+## Unreleased
+
+- Clarify onboarding, product scope, demo-data disclosure and contributor links.
+
+## 1.1.0-rc.1 (2026-12-19; pre-release)
 
 - Add isolated local workspaces from validated CSV bundles and Excel workbooks.
 - Add source templates, import validation, persistent scenario overlays and JSON snapshot export.
