@@ -5,10 +5,10 @@ import sqlite3
 from contextlib import contextmanager
 from datetime import datetime,timezone
 from pathlib import Path
-from .model import load,validate,validate_rules
+from .model import load,validate,validate_rules,valid_date
 
 EDITABLE={
- 'budgets':('project_id',{'forecast_cost'}),
+ 'budgets':('project_id',{'forecast_cost','approved_budget','planned_cost'}),
  'statuses':('project_id',{'forecast_finish'}),
  'milestones':('milestone_id',{'forecast_date'}),
  'risks':('risk_id',{'probability','impact','status','mitigation_status'}),
@@ -68,6 +68,11 @@ class Store:
                 row=next((r for r in data[table] if r[key]==body['row_id'] and r['reporting_date']==body['reporting_date']),None)
                 if row is None:raise ValueError('Record not found')
                 if table=='milestones' and row['actual_date']:raise ValueError('Completed milestone forecasts are locked in this scenario editor')
+                if table == 'assumptions':
+                    valid_date(updates['review_date'])
+                if not self.synthetic and table in {'budgets', 'allocations'}:
+                    if any(type(value) is not int or not 0 <= value < 10**12 for value in updates.values()):
+                        raise ValueError('Enter a non-negative whole number (up to 12 digits)')
                 before=copy.deepcopy(row);row.update(updates);validate(data)
                 if table == 'dependencies' and (type(row['lag_days']) is not int or row['lag_days'] > 3650):
                     raise ValueError('Dependency lag must be a whole number between 0 and 3650 days')

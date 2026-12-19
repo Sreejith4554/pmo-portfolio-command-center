@@ -4,6 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const {JSDOM,VirtualConsole}=require('jsdom');
+const artifacts=process.env.PMO_TEST_ARTIFACTS;
 const base=process.env.PMO_TEST_URL||'http://127.0.0.1:8765';
 const checks=[];let errors=[];
 const wait=async(fn)=>{for(let i=0;i<150;i++){if(fn())return;await new Promise(r=>setTimeout(r,100));}throw Error('UI condition timed out; errors='+JSON.stringify(errors));};
@@ -33,6 +34,6 @@ const wait=async(fn)=>{for(let i=0;i<150;i++){if(fn())return;await new Promise(r
  check('Analytics export button completes',()=>assert.match($('#message').textContent,/output folder/));
  check('No JavaScript runtime errors',()=>assert.deepEqual(errors,[]));
  const result={scope:'jsdom DOM integration with actual local Python API; not browser rendering',checks:checks.length,results:checks};
- fs.writeFileSync(path.resolve(__dirname,'../docs/ui-test-results.json'),JSON.stringify(result,null,2)+'\n');
+ fs.writeFileSync(artifacts?path.join(artifacts,'ui-test-results.json'):path.resolve(__dirname,'../docs/ui-test-results.json'),JSON.stringify(result,null,2)+'\n');
  console.log(JSON.stringify(result,null,2));dom.window.close();
 })().catch(e=>{console.error(e);process.exit(1)});

@@ -3,16 +3,31 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  python:
+  checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+          cache: npm
+      - run: python -m pip install -r requirements-excel.txt
       - run: python -m unittest discover -s tests -v
-      - run: node --check dashboard/app.js
       - run: python scripts/audit.py
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm audit --audit-level=high
+      - run: npx playwright install --with-deps chromium
+      - run: bash tests/run-ui.sh
+        env:
+          PMO_TEST_ARTIFACTS: ${{ runner.temp }}/pmo-browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-checks
+          path: ${{ runner.temp }}/pmo-browser

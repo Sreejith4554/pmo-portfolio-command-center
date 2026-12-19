@@ -1,0 +1,17 @@
+name: Bug report
+description: Report a reproducible issue using synthetic or redacted data.
+title: "[Bug] "
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Include version, mode, browser and operating system. Use synthetic data and follow SECURITY.md for vulnerabilities.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
