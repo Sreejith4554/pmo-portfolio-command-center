@@ -47,11 +47,14 @@ class Workspaces(unittest.TestCase):
                       'updates': {'forecast_cost': active[0]['forecast_cost'] + 100}})
         reopened = Store(ROOT, workspace=self.destination)
         self.assertEqual(reopened.read()[2:], (1, True))
+        reopened.change({'operation': 'edit', 'revision': 1, 'table': 'budgets',
+                         'row_id': active[0]['project_id'], 'reporting_date': DAY,
+                         'updates': {'approved_budget': active[0]['approved_budget'] + 100}})
         demo = Store(ROOT, self.root / 'demo-state')
         self.assertEqual(demo.read()[2:], (0, False))
         with self.assertRaises(FileExistsError):
             create_workspace(self.source, self.destination, RULES)
-        self.assertEqual(reopened.read()[2:], (1, True))
+        self.assertEqual(reopened.read()[2:], (2, True))
 
     def test_csv_invalid_row_leaves_no_workspace(self):
         self.data['budgets'][0]['currency'] = 'USD'

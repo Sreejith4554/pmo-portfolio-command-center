@@ -882,4 +882,4 @@ Third-party tools retain their respective licenses.
 
 ## Community and release status
 
-Start with the [contribution guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md). Track proposed product work in the [public roadmap](ROADMAP.md) and changes in the [changelog](CHANGELOG.md). Use the [security policy](SECURITY.md) for private vulnerability reports. The [repository audit](docs/repository-audit.md) records baseline findings and [third-party licensing](docs/third-party.md) covers optional tools.
+Start with the [contribution guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md). Track proposed product work in the [public roadmap](ROADMAP.md) and changes in the [changelog](CHANGELOG.md). The [release candidate notes](docs/release-1.1.0-rc.1.md) record verification and remaining release checks. Use the [security policy](SECURITY.md) for private vulnerability reports. The [repository audit](docs/repository-audit.md) records baseline findings and [third-party licensing](docs/third-party.md) covers optional tools.

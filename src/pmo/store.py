@@ -8,7 +8,7 @@ from pathlib import Path
 from .model import load,validate,validate_rules,valid_date
 
 EDITABLE={
- 'budgets':('project_id',{'forecast_cost','approved_budget','planned_cost'}),
+ 'budgets':('project_id',{'forecast_cost'}),
  'statuses':('project_id',{'forecast_finish'}),
  'milestones':('milestone_id',{'forecast_date'}),
  'risks':('risk_id',{'probability','impact','status','mitigation_status'}),
@@ -63,6 +63,8 @@ class Store:
                 rules=validate_rules(body['rules']);c.execute('INSERT OR REPLACE INTO config VALUES(1,?)',(json.dumps(rules),))
             elif body.get('operation')=='edit':
                 table=body['table'];key,allowed=EDITABLE.get(table,(None,set()))
+                if table == 'budgets' and not self.synthetic:
+                    allowed = allowed | {'approved_budget', 'planned_cost'}
                 updates=body['updates']
                 if not key or not isinstance(updates,dict) or not updates or not set(updates)<=allowed:raise ValueError('Unsupported edit')
                 row=next((r for r in data[table] if r[key]==body['row_id'] and r['reporting_date']==body['reporting_date']),None)
