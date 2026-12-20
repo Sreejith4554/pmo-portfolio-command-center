@@ -2,7 +2,11 @@
 
 **Portfolio governance · Project controls · RAID · Financials · Dependencies · Resource visibility**
 
-A free, MIT-licensed, local-first PMO workspace for project managers, PMO teams, and independent practitioners who need to consolidate portfolio evidence and prepare governance reviews. Import structured CSV or Excel data into an isolated workspace to track project health, milestones, RAID, finances, dependencies, and resource capacity; save scenario changes and export weekly reports or analytical data for Power BI.
+When several projects compete for the same resources, a status report is not enough. PMO teams need to see which delivery commitments, budgets and dependencies are at risk, understand the underlying evidence and decide who takes action. I built and maintain this MIT-licensed, local-first workspace around those needs.
+
+Import CSV or Excel data, track portfolio health, milestones, RAID, finance, dependencies and resource capacity, save scenario changes and generate weekly reports or Power BI analytics exports.
+
+**Delivery ownership:** Sreejith Sivakumar | Portfolio governance, requirements and controls, data model, dashboard delivery, validation and release management.
 
 **Current release:** [v1.1.0-rc.1](https://github.com/Sreejith4554/pmo-portfolio-command-center/releases/tag/v1.1.0-rc.1) (pre-release for local evaluation).
 
@@ -774,7 +778,7 @@ screenshots/      Running application and Power BI Desktop captures
 
 # Security and privacy
 
-The application is designed as a local portfolio project.
+The application is designed for local portfolio governance.
 
 The server binds to loopback by default.
 
@@ -817,7 +821,7 @@ This includes:
 
 The scenarios were deliberately created to demonstrate PMO governance, project-control and portfolio-analysis behaviours.
 
-The bundled demonstration is not a result delivered for an employer, client or customer. User-created local workspaces can contain imported data; keep those workspaces, database files and backups private and out of Git or public issues.
+The included data is a reproducible test and demonstration fixture. User-created local workspaces can contain imported data; keep those workspaces, database files and backups private and out of Git or public issues.
 
 ---
 
