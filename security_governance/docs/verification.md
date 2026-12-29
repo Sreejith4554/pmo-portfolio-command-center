@@ -2,7 +2,7 @@
 
 Run `python -m unittest discover -s security_governance/tests -v` from the repository root. Tests use disposable copies of synthetic files and do not touch the existing PMO database or network.
 
-The targeted suite includes baseline result counts, file tampering and missing evidence, incorrect/self review, future dates, stale evidence, path traversal and symlink escapes, duplicate IDs, unknown controls, invalid risk scores, open actions, old approvals, unauthorised approvers, premature closure, synthetic-only flag, escaped report content, spreadsheet formula neutralisation and export consistency.
+The targeted suite includes baseline result counts, file tampering and missing evidence, incorrect/self review, future dates, stale evidence, path traversal and symlink escapes, duplicate IDs, unknown controls, invalid risk scores, open actions, old approvals, unauthorised approvers, premature closure, synthetic-only flag, escaped report content, named keyboard-focusable scrolling regions, spreadsheet formula neutralisation and export consistency.
 
 Generate the sample with:
 

@@ -86,6 +86,9 @@ class AssessmentTests(unittest.TestCase):
         self.data["scenario"]="<script>alert(1)</script>"
         report=render_report(self.result())
         self.assertNotIn("<script>",report);self.assertIn("&lt;script&gt;",report)
+    def test_report_scroll_regions_are_keyboard_focusable(self):
+        report=render_report(self.result())
+        self.assertEqual(report.count('tabindex="0" role="region" aria-label="'),3)
     def test_csv_safety(self):
         for text in ("=1+1","+x","-x","@x","  =1","\tX"):
             self.assertTrue(csv_value(text).startswith("'"))

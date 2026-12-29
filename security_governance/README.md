@@ -60,7 +60,7 @@ At assessment date 29 December 2026, the included scenario produces:
 | Overdue actions | 1 |
 | Claimed closures not supported by current evidence | 1 |
 
-The result is a reproducible demonstration of decision logic, not an actual organisation's compliance score or cost saving. The 21 local automated regression checks exercise input validation, evidence integrity, risk acceptance, action closure and safe exports. Hosted CI must also pass before merging.
+The result is a reproducible demonstration of decision logic, not an actual organisation's compliance score or cost saving. The 22 local automated regression checks exercise input validation, evidence integrity, risk acceptance, action closure and safe exports. Hosted CI must also pass before merging.
 
 ## Governance, quality and delivery
 
