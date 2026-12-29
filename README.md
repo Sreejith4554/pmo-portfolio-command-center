@@ -1,5 +1,7 @@
 # PMO Portfolio Command Center
 
+![Project overview: PMO Portfolio Command Center](assets/project-banner.svg)
+
 **Portfolio governance · Project controls · RAID · Financials · Dependencies · Resource visibility**
 
 When several projects compete for the same resources, a status report is not enough. PMO teams need to see which delivery commitments, budgets and dependencies are at risk, understand the underlying evidence and decide who takes action. I built and maintain this MIT-licensed, local-first workspace around those needs.
