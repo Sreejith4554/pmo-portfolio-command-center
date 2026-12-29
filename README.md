@@ -20,6 +20,10 @@ Try the included demonstration before importing your own data: **18 simulated pr
 
 ---
 
+## Security governance extension (reference implementation)
+
+[Security Governance & Evidence Intelligence](security_governance/README.md) is a standalone, synthetic control-evidence and risk-treatment assessment module. It produces reproducible management reports with a distinct evidence review and remediation workflow. It does not modify the PMO application or imply regulatory certification.
+
 ## Governance capabilities and technology
 
 **PMO & Delivery:** Portfolio governance · Project health · RAID management · Milestone tracking · Dependency management · Resource visibility · Financial monitoring · Executive reporting

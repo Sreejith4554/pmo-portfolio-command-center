@@ -1,0 +1,4 @@
+SYNTHETIC SCENARIO RECORD
+Control: CTL-09
+Sample: Access review and ownership
+This record contains invented test evidence, not evidence from a real organisation.

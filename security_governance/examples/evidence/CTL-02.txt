@@ -1,0 +1,4 @@
+SYNTHETIC SCENARIO RECORD
+Control: CTL-02
+Sample: Incident response exercise
+This record contains invented test evidence, not evidence from a real organisation.

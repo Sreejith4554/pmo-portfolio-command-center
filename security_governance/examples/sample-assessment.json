@@ -1,0 +1,265 @@
+{
+  "scenario": "Synthetic digital services control portfolio",
+  "synthetic": true,
+  "as_of": "2026-12-29",
+  "controls": [
+    {
+      "id": "CTL-01",
+      "title": "Risk register and accountable ownership",
+      "owner": "Risk Lead",
+      "reviewer": "Independent Review Lead",
+      "mapping": {
+        "NIS2": "Article 21(2)(a) (illustrative reference)",
+        "NIST CSF": "Govern",
+        "ISO ISMS theme": "Risk management process"
+      },
+      "status": "current",
+      "reason": "File, validity and independent review recorded"
+    },
+    {
+      "id": "CTL-02",
+      "title": "Incident response exercise",
+      "owner": "Security Operations Lead",
+      "reviewer": "Assurance Lead",
+      "mapping": {
+        "NIS2": "Article 21(2)(b) (illustrative reference)",
+        "NIST CSF": "Respond",
+        "ISO ISMS theme": "Response preparation"
+      },
+      "status": "current",
+      "reason": "File, validity and independent review recorded"
+    },
+    {
+      "id": "CTL-03",
+      "title": "Restore test and continuity plan",
+      "owner": "Platform Lead",
+      "reviewer": "Assurance Lead",
+      "mapping": {
+        "NIS2": "Article 21(2)(c) (illustrative reference)",
+        "NIST CSF": "Recover",
+        "ISO ISMS theme": "Continuity evidence"
+      },
+      "status": "stale",
+      "reason": "Evidence collection age exceeds the control window"
+    },
+    {
+      "id": "CTL-04",
+      "title": "Supplier review and treatment",
+      "owner": "Vendor Manager",
+      "reviewer": "Risk Lead",
+      "mapping": {
+        "NIS2": "Article 21(2)(d) (illustrative reference)",
+        "NIST CSF": "Govern",
+        "ISO ISMS theme": "Supplier risk"
+      },
+      "status": "missing",
+      "reason": "No evidence attached"
+    },
+    {
+      "id": "CTL-05",
+      "title": "Vulnerability remediation ticket",
+      "owner": "Engineering Lead",
+      "reviewer": "Assurance Lead",
+      "mapping": {
+        "NIS2": "Article 21(2)(e) (illustrative reference)",
+        "NIST CSF": "Identify",
+        "ISO ISMS theme": "Secure maintenance"
+      },
+      "status": "review_failed",
+      "reason": "Review result: fail"
+    },
+    {
+      "id": "CTL-06",
+      "title": "Control effectiveness review",
+      "owner": "Control Coordinator",
+      "reviewer": "Independent Review Lead",
+      "mapping": {
+        "NIS2": "Article 21(2)(f) (illustrative reference)",
+        "NIST CSF": "Govern",
+        "ISO ISMS theme": "Performance evaluation"
+      },
+      "status": "pending",
+      "reason": "Review result: pending"
+    },
+    {
+      "id": "CTL-07",
+      "title": "Security awareness completion",
+      "owner": "People Operations Lead",
+      "reviewer": "Assurance Lead",
+      "mapping": {
+        "NIS2": "Article 21(2)(g) (illustrative reference)",
+        "NIST CSF": "Protect",
+        "ISO ISMS theme": "Awareness"
+      },
+      "status": "current",
+      "reason": "File, validity and independent review recorded"
+    },
+    {
+      "id": "CTL-08",
+      "title": "Cryptographic control decision",
+      "owner": "Architecture Lead",
+      "reviewer": "Risk Lead",
+      "mapping": {
+        "NIS2": "Article 21(2)(h) (illustrative reference)",
+        "NIST CSF": "Protect",
+        "ISO ISMS theme": "Cryptographic governance"
+      },
+      "status": "missing",
+      "reason": "No evidence attached"
+    },
+    {
+      "id": "CTL-09",
+      "title": "Access review and ownership",
+      "owner": "Identity Lead",
+      "reviewer": "Assurance Lead",
+      "mapping": {
+        "NIS2": "Article 21(2)(i) (illustrative reference)",
+        "NIST CSF": "Protect",
+        "ISO ISMS theme": "Access management"
+      },
+      "status": "current",
+      "reason": "File, validity and independent review recorded"
+    },
+    {
+      "id": "CTL-10",
+      "title": "MFA configuration check",
+      "owner": "Platform Lead",
+      "reviewer": "Assurance Lead",
+      "mapping": {
+        "NIS2": "Article 21(2)(j) (illustrative reference)",
+        "NIST CSF": "Protect",
+        "ISO ISMS theme": "Authentication controls"
+      },
+      "status": "current",
+      "reason": "File, validity and independent review recorded"
+    }
+  ],
+  "risks": [
+    {
+      "id": "RISK-01",
+      "title": "Uncoordinated incident response",
+      "owner": "Risk Owner",
+      "inherent_score": 16,
+      "proposed_score": 8,
+      "reported_score": 8,
+      "severity": "moderate",
+      "reduction_allowed": true,
+      "reason": "Required evidence current, actions closed, acceptance recorded",
+      "required_controls": [
+        "CTL-01",
+        "CTL-02"
+      ],
+      "open_actions": []
+    },
+    {
+      "id": "RISK-02",
+      "title": "Recovery commitments not evidenced",
+      "owner": "Risk Owner",
+      "inherent_score": 20,
+      "proposed_score": 10,
+      "reported_score": 20,
+      "severity": "critical",
+      "reduction_allowed": false,
+      "reason": "Required evidence not current; Outstanding control actions",
+      "required_controls": [
+        "CTL-03"
+      ],
+      "open_actions": [
+        "ACT-01"
+      ]
+    },
+    {
+      "id": "RISK-03",
+      "title": "Unreviewed supplier security exposure",
+      "owner": "Risk Owner",
+      "inherent_score": 12,
+      "proposed_score": 4,
+      "reported_score": 12,
+      "severity": "high",
+      "reduction_allowed": false,
+      "reason": "No recorded independent acceptance; Required evidence not current; Outstanding control actions",
+      "required_controls": [
+        "CTL-04",
+        "CTL-05"
+      ],
+      "open_actions": [
+        "ACT-02",
+        "ACT-03"
+      ]
+    },
+    {
+      "id": "RISK-04",
+      "title": "Unsupported access risk reduction",
+      "owner": "Risk Owner",
+      "inherent_score": 12,
+      "proposed_score": 8,
+      "reported_score": 12,
+      "severity": "high",
+      "reduction_allowed": false,
+      "reason": "Acceptance invalid, pending, rejected or future-dated",
+      "required_controls": [
+        "CTL-09",
+        "CTL-10"
+      ],
+      "open_actions": []
+    }
+  ],
+  "actions": [
+    {
+      "id": "ACT-01",
+      "title": "Repeat restore simulation",
+      "control_id": "CTL-03",
+      "owner": "Platform Lead",
+      "due_on": "2026-12-20",
+      "status": "overdue",
+      "closed_on": null
+    },
+    {
+      "id": "ACT-02",
+      "title": "Complete supplier review",
+      "control_id": "CTL-04",
+      "owner": "Vendor Manager",
+      "due_on": "2027-01-15",
+      "status": "open",
+      "closed_on": null
+    },
+    {
+      "id": "ACT-03",
+      "title": "Revalidate vulnerability remediation",
+      "control_id": "CTL-05",
+      "owner": "Engineering Lead",
+      "due_on": "2026-12-18",
+      "status": "closure_unverified",
+      "closed_on": "2026-12-17"
+    },
+    {
+      "id": "ACT-04",
+      "title": "Record incident response exercise review",
+      "control_id": "CTL-02",
+      "owner": "Security Operations Lead",
+      "due_on": "2026-12-20",
+      "status": "closed",
+      "closed_on": "2026-12-12"
+    }
+  ],
+  "summary": {
+    "controls": 10,
+    "evidence_current": 5,
+    "control_status": {
+      "current": 5,
+      "missing": 2,
+      "pending": 1,
+      "review_failed": 1,
+      "stale": 1
+    },
+    "risks": 4,
+    "risk_severity": {
+      "critical": 1,
+      "high": 2,
+      "moderate": 1
+    },
+    "risk_reductions_supported": 1,
+    "overdue_actions": 1,
+    "closure_unverified": 1
+  }
+}

@@ -1,0 +1,4 @@
+SYNTHETIC SCENARIO RECORD
+Control: CTL-06
+Sample: Control effectiveness review
+This record contains invented test evidence, not evidence from a real organisation.

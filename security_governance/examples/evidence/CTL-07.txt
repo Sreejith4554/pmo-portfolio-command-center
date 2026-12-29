@@ -1,0 +1,4 @@
+SYNTHETIC SCENARIO RECORD
+Control: CTL-07
+Sample: Security awareness completion
+This record contains invented test evidence, not evidence from a real organisation.

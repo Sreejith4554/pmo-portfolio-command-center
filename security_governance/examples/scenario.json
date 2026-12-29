@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "scenario": "Synthetic digital services control portfolio",
+  "controls": [
+    {
+      "id": "CTL-01",
+      "title": "Risk register and accountable ownership",
+      "owner": "Risk Lead",
+      "reviewer": "Independent Review Lead",
+      "max_age_days": 60,
+      "mapping": {
+        "NIS2": "Article 21(2)(a) (illustrative reference)",
+        "NIST CSF": "Govern",
+        "ISO ISMS theme": "Risk management process"
+      }
+    },
+    {
+      "id": "CTL-02",
+      "title": "Incident response exercise",
+      "owner": "Security Operations Lead",
+      "reviewer": "Assurance Lead",
+      "max_age_days": 60,
+      "mapping": {
+        "NIS2": "Article 21(2)(b) (illustrative reference)",
+        "NIST CSF": "Respond",
+        "ISO ISMS theme": "Response preparation"
+      }
+    },
+    {
+      "id": "CTL-03",
+      "title": "Restore test and continuity plan",
+      "owner": "Platform Lead",
+      "reviewer": "Assurance Lead",
+      "max_age_days": 60,
+      "mapping": {
+        "NIS2": "Article 21(2)(c) (illustrative reference)",
+        "NIST CSF": "Recover",
+        "ISO ISMS theme": "Continuity evidence"
+      }
+    },
+    {
+      "id": "CTL-04",
+      "title": "Supplier review and treatment",
+      "owner": "Vendor Manager",
+      "reviewer": "Risk Lead",
+      "max_age_days": 60,
+      "mapping": {
+        "NIS2": "Article 21(2)(d) (illustrative reference)",
+        "NIST CSF": "Govern",
+        "ISO ISMS theme": "Supplier risk"
+      }
+    },
+    {
+      "id": "CTL-05",
+      "title": "Vulnerability remediation ticket",
+      "owner": "Engineering Lead",
+      "reviewer": "Assurance Lead",
+      "max_age_days": 60,
+      "mapping": {
+        "NIS2": "Article 21(2)(e) (illustrative reference)",
+        "NIST CSF": "Identify",
+        "ISO ISMS theme": "Secure maintenance"
+      }
+    },
+    {
+      "id": "CTL-06",
+      "title": "Control effectiveness review",
+      "owner": "Control Coordinator",
+      "reviewer": "Independent Review Lead",
+      "max_age_days": 60,
+      "mapping": {
+        "NIS2": "Article 21(2)(f) (illustrative reference)",
+        "NIST CSF": "Govern",
+        "ISO ISMS theme": "Performance evaluation"
+      }
+    },
+    {
+      "id": "CTL-07",
+      "title": "Security awareness completion",
+      "owner": "People Operations Lead",
+      "reviewer": "Assurance Lead",
+      "max_age_days": 60,
+      "mapping": {
+        "NIS2": "Article 21(2)(g) (illustrative reference)",
+        "NIST CSF": "Protect",
+        "ISO ISMS theme": "Awareness"
+      }
+    },
+    {
+      "id": "CTL-08",
+      "title": "Cryptographic control decision",
+      "owner": "Architecture Lead",
+      "reviewer": "Risk Lead",
+      "max_age_days": 60,
+      "mapping": {
+        "NIS2": "Article 21(2)(h) (illustrative reference)",
+        "NIST CSF": "Protect",
+        "ISO ISMS theme": "Cryptographic governance"
+      }
+    },
+    {
+      "id": "CTL-09",
+      "title": "Access review and ownership",
+      "owner": "Identity Lead",
+      "reviewer": "Assurance Lead",
+      "max_age_days": 60,
+      "mapping": {
+        "NIS2": "Article 21(2)(i) (illustrative reference)",
+        "NIST CSF": "Protect",
+        "ISO ISMS theme": "Access management"
+      }
+    },
+    {
+      "id": "CTL-10",
+      "title": "MFA configuration check",
+      "owner": "Platform Lead",
+      "reviewer": "Assurance Lead",
+      "max_age_days": 60,
+      "mapping": {
+        "NIS2": "Article 21(2)(j) (illustrative reference)",
+        "NIST CSF": "Protect",
+        "ISO ISMS theme": "Authentication controls"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "control_id": "CTL-01",
+      "file": "evidence/CTL-01.txt",
+      "sha256": "cee7360d1e07e14a3775777478fcd40d41c6f2ba70a5502010a9c9df4410ccf4",
+      "collected_on": "2026-12-01",
+      "reviewed_on": "2026-12-05",
+      "reviewer": "Independent Review Lead",
+      "result": "pass"
+    },
+    {
+      "control_id": "CTL-02",
+      "file": "evidence/CTL-02.txt",
+      "sha256": "dd5e0fb1ca9a35ea3fd6d0ce256d6bdc9988267114e9d8ceea3a44ba887050eb",
+      "collected_on": "2026-12-01",
+      "reviewed_on": "2026-12-05",
+      "reviewer": "Assurance Lead",
+      "result": "pass"
+    },
+    {
+      "control_id": "CTL-03",
+      "file": "evidence/CTL-03.txt",
+      "sha256": "6b29ba29498c41cd1ecc606302019f1f86d88bb41dbff63dac9b99f35ee6ffc8",
+      "collected_on": "2026-09-10",
+      "reviewed_on": "2026-12-05",
+      "reviewer": "Assurance Lead",
+      "result": "pass"
+    },
+    {
+      "control_id": "CTL-05",
+      "file": "evidence/CTL-05.txt",
+      "sha256": "52de85c3e0edbb0f2e2117011a4f8cef5e2858dc03bb8cddb69035b8e3df722c",
+      "collected_on": "2026-12-01",
+      "reviewed_on": "2026-12-05",
+      "reviewer": "Assurance Lead",
+      "result": "fail"
+    },
+    {
+      "control_id": "CTL-06",
+      "file": "evidence/CTL-06.txt",
+      "sha256": "646314cadffd42aec2a741e310aacb3b5bdbf6e835f10c7c43f134f841f06f73",
+      "collected_on": "2026-12-01",
+      "reviewed_on": "2026-12-05",
+      "reviewer": "Independent Review Lead",
+      "result": "pending"
+    },
+    {
+      "control_id": "CTL-07",
+      "file": "evidence/CTL-07.txt",
+      "sha256": "02c6bdc6683968a8af1c0ed9e2410b4415c517a082a88471973a03fa2dd7cbb9",
+      "collected_on": "2026-12-01",
+      "reviewed_on": "2026-12-05",
+      "reviewer": "Assurance Lead",
+      "result": "pass"
+    },
+    {
+      "control_id": "CTL-09",
+      "file": "evidence/CTL-09.txt",
+      "sha256": "468a0b4d1d003081c005dca4e48e79c45e76845a693025a96f66e05646d8ce4f",
+      "collected_on": "2026-12-01",
+      "reviewed_on": "2026-12-05",
+      "reviewer": "Assurance Lead",
+      "result": "pass"
+    },
+    {
+      "control_id": "CTL-10",
+      "file": "evidence/CTL-10.txt",
+      "sha256": "07a12db2607d6d8630e31561b0e82983e7a2d9007396f5c81b1fec8503afe81d",
+      "collected_on": "2026-12-01",
+      "reviewed_on": "2026-12-05",
+      "reviewer": "Assurance Lead",
+      "result": "pass"
+    }
+  ],
+  "risks": [
+    {
+      "id": "RISK-01",
+      "title": "Uncoordinated incident response",
+      "owner": "Risk Owner",
+      "reviewer": "Risk Committee Reviewer",
+      "likelihood": 4,
+      "impact": 4,
+      "proposed_residual_likelihood": 2,
+      "required_controls": [
+        "CTL-01",
+        "CTL-02"
+      ],
+      "approval": {
+        "reviewer": "Risk Committee Reviewer",
+        "approved_on": "2026-12-12",
+        "decision": "accepted"
+      }
+    },
+    {
+      "id": "RISK-02",
+      "title": "Recovery commitments not evidenced",
+      "owner": "Risk Owner",
+      "reviewer": "Risk Committee Reviewer",
+      "likelihood": 4,
+      "impact": 5,
+      "proposed_residual_likelihood": 2,
+      "required_controls": [
+        "CTL-03"
+      ],
+      "approval": {
+        "reviewer": "Risk Committee Reviewer",
+        "approved_on": "2026-12-12",
+        "decision": "accepted"
+      }
+    },
+    {
+      "id": "RISK-03",
+      "title": "Unreviewed supplier security exposure",
+      "owner": "Risk Owner",
+      "reviewer": "Risk Committee Reviewer",
+      "likelihood": 3,
+      "impact": 4,
+      "proposed_residual_likelihood": 1,
+      "required_controls": [
+        "CTL-04",
+        "CTL-05"
+      ],
+      "approval": null
+    },
+    {
+      "id": "RISK-04",
+      "title": "Unsupported access risk reduction",
+      "owner": "Risk Owner",
+      "reviewer": "Risk Committee Reviewer",
+      "likelihood": 3,
+      "impact": 4,
+      "proposed_residual_likelihood": 2,
+      "required_controls": [
+        "CTL-09",
+        "CTL-10"
+      ],
+      "approval": {
+        "reviewer": "Risk Owner",
+        "approved_on": "2026-12-12",
+        "decision": "accepted"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "ACT-01",
+      "title": "Repeat restore simulation",
+      "owner": "Platform Lead",
+      "control_id": "CTL-03",
+      "due_on": "2026-12-20",
+      "status": "in_progress",
+      "closed_on": null
+    },
+    {
+      "id": "ACT-02",
+      "title": "Complete supplier review",
+      "owner": "Vendor Manager",
+      "control_id": "CTL-04",
+      "due_on": "2027-01-15",
+      "status": "open",
+      "closed_on": null
+    },
+    {
+      "id": "ACT-03",
+      "title": "Revalidate vulnerability remediation",
+      "owner": "Engineering Lead",
+      "control_id": "CTL-05",
+      "due_on": "2026-12-18",
+      "status": "closed",
+      "closed_on": "2026-12-17"
+    },
+    {
+      "id": "ACT-04",
+      "title": "Record incident response exercise review",
+      "owner": "Security Operations Lead",
+      "control_id": "CTL-02",
+      "due_on": "2026-12-20",
+      "status": "closed",
+      "closed_on": "2026-12-12"
+    }
+  ]
+}
