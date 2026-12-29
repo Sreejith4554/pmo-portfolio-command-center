@@ -1,0 +1,35 @@
+name: Validate security governance reference
+on:
+  pull_request:
+    paths:
+      - 'security_governance/**'
+      - '.github/workflows/security-governance-reference.yml'
+  push:
+    branches: ['feature/security-governance-reference']
+    paths:
+      - 'security_governance/**'
+      - '.github/workflows/security-governance-reference.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s security_governance/tests -v
+      - run: python security_governance/assess.py --as-of 2026-12-29 --out "$RUNNER_TEMP/security-assessment"
+      - name: Verify recorded example evidence
+        run: |
+          cmp "$RUNNER_TEMP/security-assessment/report.html" security_governance/examples/sample-report.html
+          cmp "$RUNNER_TEMP/security-assessment/assessment.json" security_governance/examples/sample-assessment.json
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: synthetic-security-evidence
+          path: ${{ runner.temp }}/security-assessment
+          retention-days: 7
